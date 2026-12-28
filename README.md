@@ -3,28 +3,31 @@
 </p>
 <h1 align="center">Mangos derooter</h1>
 <p align="center">
-  Find and remove rooting installers on Meta Quest. Review every file before you delete it.
+  Review and remove known root apps and files on Meta Quest. Pair directly on the headset.
 </p>
 <p align="center">
-  <strong><a href="https://github.com/Mango7909/Mangos-derooter/releases/download/v1.1.0/Mangos-derooter.apk">Download the signed APK · v1.1.0</a></strong>
+  <strong><a href="https://github.com/Mango7909/Mangos-derooter/releases/download/v1.3.0/Mangos-derooter.apk">Download the signed APK · v1.3.0</a></strong>
   &nbsp; · &nbsp;
-  <a href="https://github.com/Mango7909/Mangos-derooter/releases/latest">Release notes and checksum</a>
+  <a href="https://github.com/Mango7909/Mangos-derooter/releases/tag/v1.3.0">Release notes and checksum</a>
 </p>
 
-![Mangos derooter showing the local scan and Downloads picker on Quest 3](quest.png)
+## Wireless debugging
 
-## Get started
+**v1.3.0 preview** · The wireless flow passed local checks and still needs testing on Quest hardware. It requires the primary headset profile, Android 11 or later, and access to Android’s Wireless debugging settings. Some Quest versions restrict access.
 
-1. Sideload **Mangos-derooter.apk** onto your headset with SideQuest or ADB.
-2. Open **Library → Unknown Sources → Mangos derooter**. The app checks for known root managers and visible system files.
-3. If root is active, use the original root manager to turn it off and follow its restart instructions. **Root removal guide** can help you find the manager.
-4. Open **Downloads → Choose files** and select the installers you want to remove. The app checks filenames, so review each match carefully.
-5. Deselect anything you want to keep, then confirm. **Deletion is permanent.**
+1. Sideload **Mangos-derooter.apk** and open **Library → Unknown Sources → Mangos derooter**.
+2. Select **Wireless debugging** (or **Pair** on a small window). On trusted Wi-Fi, open **Developer options → Wireless debugging** and turn it on. If the shortcut is blocked, try opening Android Settings manually.
+3. Select **Pair device with pairing code**. Keep that window open. In Mangos, choose **Enter pairing code**, enter the **pairing port** and six-digit code from the popup, then select **Pair**.
+4. Go back to the main Wireless debugging screen. Enter the **connection port** shown after the colon in **IP address & port** and select **Connect**. Already paired? Use **Enter connection port** to skip pairing.
+5. Review **Root apps**, **Temporary files** and **Downloads**. Confirm only the apps or files you want to remove. Deletion is permanent.
+6. Select **Connected → End session** and switch off Wireless debugging in Android Settings. To revoke the pairing, select Mangos under **Paired devices** and choose **Forget**.
 
-## What the APK can do
+## What gets removed
 
-The app runs locally without superuser access. It can remove supported installers when the Android file picker allows deletion. Removing installers cannot restore a modified boot image or kernel. A clean scan alone cannot prove that root is off.
+Mangos checks a fixed list of root apps and recognized files. It asks before uninstalling an app or deleting files. Without pairing, you can still open Android’s uninstall prompt for supported apps and choose installers in Downloads.
 
-**Connect USB** requires a separate Mac helper for temporary files and running tool checks. This release includes the standalone APK only.
+If cleanup reports a running root tool, turn off root in its manager and follow its restart instructions before scanning again. Mangos cannot restore a modified boot image or kernel. A clear scan does not prove that a headset is unrooted.
 
-Tested on Quest 3 running Android 14. This repository contains release downloads and documentation. The app source stays private.
+Pairing grants debugging access on this headset. Mangos connects only to the same device. Sessions last up to ten minutes. No computer is required for cleanup.
+
+This repository hosts documentation and signed releases. The Mangos app source is private. The APK includes third-party notices and the source for the bundled LGPL library.
